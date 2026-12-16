@@ -189,6 +189,7 @@ func (HytaleAdapter) PrepareLaunch(app *App, settings ServerSettings) ([]string,
 	if err := app.applyHytaleConfig(settings); err != nil {
 		return nil, fmt.Errorf("could not apply Hytale settings: %w", err)
 	}
+	app.snapshotBeforeHytaleUpdate(settings)
 	extra := splitArgs(settings.ExtraArgs)
 	script, _ := os.ReadFile(filepath.Join(pathsFor(app.serverRoot(settings)).Game(), "start.sh"))
 	// Backups are configured in config.json, never on the command line: the
