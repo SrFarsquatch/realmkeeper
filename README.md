@@ -13,6 +13,7 @@ Realmkeeper used to be called Hytale Server Manager (HSM); see [Upgrading from H
 - Hytale device authentication
 - Official Hytale downloader/import workflow
 - Hytale updater commands, and a release channel per server (release or pre-release, for builds such as world generation v2). New servers download the chosen channel; switching an existing server takes a snapshot first when it is stopped, then the Game updates buttons move it to that channel's build. Players need the same channel in their Hytale launcher.
+- Game updates use Hytale's own updater: **Download** stages the new build, then **Apply** restarts the server through `start.sh`, which installs it (the server takes its own update backup first). If a server is stopped with an update staged, Realmkeeper takes a snapshot before the next start applies it, because some updates migrate world data that older versions cannot read (Update 8 moves global event progress to a new file). Players' clients must be on the same version, and plugins and asset packs may need updates built for it.
 - Native backups and full offline snapshots
 - `config.json`, `permissions.json`, `whitelist.json` and `bans.json`
 - Per-server JVM memory and autostart settings
